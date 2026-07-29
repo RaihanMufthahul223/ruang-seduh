@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="House Lift Gym menghadirkan ruang latihan terukur, peralatan standar atlet, dan atmosfer tanpa gangguan untuk Anda yang serius menjaga kebugaran.">
+  <title>HOUSE LIFT GYM - Latihan Lebih Terarah. Hasil Lebih Nyata.</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#121212',
+            matteblack: '#0A0A0A',
+            crimson: {
+              DEFAULT: '#E63946',
+              hover: '#C22E3A'
+            },
+            lime: {
+              DEFAULT: '#CCFF00',
+              hover: '#B5E600'
+            }
+          },
+          fontFamily: {
+            headline: ['Space Grotesk', 'sans-serif'],
+            body: ['Outfit', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-matteblack text-gray-100 font-body selection:bg-crimson selection:text-white">
+
+  <!-- PRELOADER -->
+  <div id="preloader" class="fixed inset-0 bg-[#0A0A0A] z-[9999] flex flex-col items-center justify-center">
+    <div class="flex flex-col items-center space-y-4">
+      <!-- Minimalist Typography Logo -->
+      <h1 class="font-headline font-bold text-3xl sm:text-4xl tracking-wider text-white">
+        HOUSE <span class="text-crimson">LIFT</span>
+      </h1>
+      <!-- Thin Loading Bar -->
+      <div class="w-48 h-[2px] bg-white/10 overflow-hidden relative">
+        <div id="preloader-bar" class="absolute top-0 left-0 h-full w-0 bg-crimson transition-all duration-300 ease-out"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER / NAVIGASI -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-[#0A0A0A] bg-opacity-95 border-b border-white/5 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      
+      <!-- Logo Text "HOUSE LIFT" -->
+      <a href="#" class="font-headline font-bold text-2xl tracking-tight text-white hover:text-crimson transition-colors duration-200">
+        HOUSE <span class="text-crimson">LIFT</span>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden md:flex items-center space-x-8">
+        <a href="#hero" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition-colors duration-200">Beranda</a>
+        <a href="#layanan" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition-colors duration-200">Layanan</a>
+        <a href="#keanggotaan" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition-colors duration-200">Keanggotaan</a>
+        <a href="#ulasan" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition-colors duration-200">Ulasan</a>
+        <a href="#lokasi" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition-colors duration-200">Lokasi & Jam</a>
+      </nav>
+
+      <!-- Desktop CTA Button -->
+      <div class="hidden md:block">
+        <a href="https://wa.me/628123456789?text=Halo%20House%20Lift%20Gym%2C%20saya%20tertarik%20untuk%20bergabung%20menjadi%20anggota" 
+           target="_blank" 
+           rel="noopener noreferrer"
+           class="inline-block bg-crimson hover:bg-crimson-hover text-white text-xs font-semibold uppercase tracking-wider px-5 py-2.5 rounded-sm transition-all duration-200">
+          Gabung Sekarang
+        </a>
+      </div>
+
+      <!-- Mobile Controls (Hamburger & Quick CTA) -->
+      <div class="flex items-center space-x-3 md:hidden">
+        <!-- Quick CTA for Mobile -->
+        <a href="https://wa.me/628123456789?text=Halo%20House%20Lift%20Gym%2C%20saya%20tertarik%20untuk%20bergabung%20menjadi%20anggota" 
+           target="_blank" 
+           rel="noopener noreferrer"
+           class="bg-crimson hover:bg-crimson-hover text-white text-xs font-semibold uppercase tracking-wider px-3.5 py-2 rounded-sm transition-all duration-200">
+          Gabung
+        </a>
+
+        <!-- Hamburger Button -->
+        <button id="menu-btn" 
+                class="text-gray-300 hover:text-white focus:outline-none p-1.5" 
+                aria-expanded="false" 
+                aria-label="Toggle navigation menu">
+          <!-- Hamburger Icon (SVG) -->
+          <svg id="menu-icon-open" class="w-6 h-6 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <!-- Close Icon (SVG) -->
+          <svg id="menu-icon-close" class="w-6 h-6 hidden transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Navigation Overlay -->
+    <div id="mobile-menu" 
+         class="hidden absolute top-full left-0 w-full h-[calc(100vh-100%)] bg-[#0A0A0A] bg-opacity-98 z-40 px-8 py-10 flex flex-col space-y-6 overflow-y-auto transform transition-all duration-300 opacity-0 -translate-y-4">
+      <a href="#hero" class="mobile-link font-headline font-bold text-2xl text-gray-300 hover:text-white transition-colors duration-200">Beranda</a>
+      <a href="#layanan" class="mobile-link font-headline font-bold text-2xl text-gray-300 hover:text-white transition-colors duration-200">Layanan</a>
+      <a href="#keanggotaan" class="mobile-link font-headline font-bold text-2xl text-gray-300 hover:text-white transition-colors duration-200">Keanggotaan</a>
+      <a href="#ulasan" class="mobile-link font-headline font-bold text-2xl text-gray-300 hover:text-white transition-colors duration-200">Ulasan</a>
+      <a href="#lokasi" class="mobile-link font-headline font-bold text-2xl text-gray-300 hover:text-white transition-colors duration-200">Lokasi & Jam</a>
+      
+      <div class="pt-6 border-t border-white/10">
+        <p class="text-gray-500 text-xs uppercase tracking-wider mb-4">Konsultasi Latihan</p>
+        <a href="https://wa.me/628123456789?text=Halo%20House%20Lift%20Gym%2C%20saya%20ingin%20tanya%20tentang%20jam%20operasional%20dan%20fasilitas" 
+           target="_blank" 
+           rel="noopener noreferrer" 
+           class="flex items-center space-x-2 text-lime hover:text-lime-hover transition-colors duration-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+          <span class="text-sm font-semibold uppercase tracking-wider">Tanya Via WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+    <!-- Background image using Unsplash (Dark Gym Theme) -->
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=80" 
+           alt="Atmosfer Latihan House Lift Gym" 
+           class="w-full h-full object-cover object-center filter brightness-[0.4] contrast-[1.05]" />
+      <!-- Subtle Overlay Gradient (from style.css) -->
+      <div class="absolute inset-0 hero-overlay"></div>
+    </div>
+
+    <!-- Content Container -->
+    <div class="relative z-10 max-w-4xl mx-auto px-6 py-20 text-center hero-animate">
+      <span class="inline-block text-crimson text-xs font-bold uppercase tracking-[0.2em] mb-4">
+        HOUSE LIFT GYM EST. 2026
+      </span>
+      <h1 class="font-headline font-bold text-4xl sm:text-5xl md:text-6xl text-white tracking-tight leading-tight mb-6">
+        Latihan Lebih Terarah.<br>Hasil Lebih Nyata.
+      </h1>
+      <p class="max-w-2xl mx-auto text-gray-300 text-base sm:text-lg leading-relaxed mb-10">
+        House Lift menyediakan tempat latihan yang bersih, peralatan lengkap standar atlet, dan suasana latihan yang nyaman untuk Anda yang ingin serius menjaga kesehatan dan kebugaran tubuh.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#layanan" 
+           class="w-full sm:w-auto bg-crimson hover:bg-crimson-hover text-white font-semibold uppercase tracking-wider px-8 py-4 rounded-sm transition-all duration-200">
+          Lihat Fasilitas & Kelas
+        </a>
+        <a href="#keanggotaan" 
+           class="w-full sm:w-auto bg-transparent border border-white/20 hover:border-white text-white font-semibold uppercase tracking-wider px-8 py-4 rounded-sm transition-all duration-200">
+          Pilihan Paket
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll Down Indicator -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10 animate-bounce">
+      <a href="#layanan" aria-label="Scroll ke bagian Layanan">
+        <svg class="w-6 h-6 text-gray-400 hover:text-white transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- GRID STATISTIK & KEY METRICS -->
+  <section class="py-16 bg-matteblack border-b border-white/5 relative z-10">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        <!-- Metric 1 -->
+        <div class="animate-on-scroll delay-100">
+          <p class="font-headline font-bold text-4xl md:text-5xl text-crimson mb-2">12+</p>
+          <p class="text-gray-400 text-xs md:text-sm uppercase tracking-wider">Rak Latihan Squat & Beban</p>
+        </div>
+        <!-- Metric 2 -->
+        <div class="animate-on-scroll delay-200">
+          <p class="font-headline font-bold text-4xl md:text-5xl text-crimson mb-2">2.500 kg+</p>
+          <p class="text-gray-400 text-xs md:text-sm uppercase tracking-wider">Total Piringan Beban Besi</p>
+        </div>
+        <!-- Metric 3 -->
+        <div class="animate-on-scroll delay-300">
+          <p class="font-headline font-bold text-4xl md:text-5xl text-crimson mb-2">0%</p>
+          <p class="text-gray-400 text-xs md:text-sm uppercase tracking-wider">Tanpa Paksaan Beli Paket</p>
+        </div>
+        <!-- Metric 4 -->
+        <div class="animate-on-scroll delay-400">
+          <p class="font-headline font-bold text-4xl md:text-5xl text-crimson mb-2">7 Hari</p>
+          <p class="text-gray-400 text-xs md:text-sm uppercase tracking-wider">Buka Senin s/d Minggu</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYANAN UTAMA (WHAT WE OFFER) -->
+  <section id="layanan" class="py-24 px-6 md:px-12 bg-charcoal border-b border-white/5">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Section Title -->
+      <div class="mb-16 md:mb-20 max-w-xl animate-on-scroll">
+        <span class="text-crimson text-xs font-bold uppercase tracking-wider block mb-2">
+          Layanan & Fasilitas
+        </span>
+        <h2 class="font-headline font-bold text-3xl md:text-4xl text-crimson tracking-tight uppercase">
+          APA YANG KAMI TAWARKAN
+        </h2>
+        <div class="h-1 w-12 bg-crimson mt-4"></div>
+      </div>
+
+      <!-- Minimalist Grid Typography-focused (Anti-AI Slop) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+        
+        <!-- Layanan 1 -->
+        <div class="animate-on-scroll delay-100 flex flex-col space-y-4">
+          <div class="text-crimson">
+            <!-- Barbell SVG Icon -->
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <!-- Barbell Bar -->
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18" />
+              <!-- Left Plates -->
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 8v8M9 6v12" />
+              <!-- Right Plates -->
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 8v8M15 6v12" />
+              <!-- Collars -->
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 10v4M19 10v4" />
+            </svg>
+          </div>
+          <h3 class="font-headline font-bold text-xl text-crimson uppercase tracking-wide">
+            Peralatan Gym Lengkap
+          </h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Kami menyediakan barbel standar olimpiade, pelat beban yang melimpah, power rack yang aman, serta mesin latihan modern untuk pemula maupun profesional.
+          </p>
+        </div>
+
+        <!-- Layanan 2 -->
+        <div class="animate-on-scroll delay-200 flex flex-col space-y-4">
+          <div class="text-lime">
+            <!-- Layout / Expand SVG Icon -->
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+            </svg>
+          </div>
+          <h3 class="font-headline font-bold text-xl text-lime uppercase tracking-wide">
+            Area Latihan Luas & Bersih
+          </h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Tempat latihan yang lega dengan sirkulasi udara yang baik agar napas tetap segar. Kebersihan alat dan ruangan selalu kami bersihkan secara berkala setiap hari.
+          </p>
+        </div>
+
+        <!-- Layanan 3 -->
+        <div class="animate-on-scroll delay-300 flex flex-col space-y-4">
+          <div class="text-crimson">
+            <!-- User Check / Support SVG Icon -->
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+            </svg>
+          </div>
+          <h3 class="font-headline font-bold text-xl text-crimson uppercase tracking-wide">
+            Panduan Trainer Ramah
+          </h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Latihan dipandu oleh instruktur (personal trainer) yang ramah dan siap mengajarkan teknik latihan yang benar tanpa adanya paksaan untuk membeli paket promosi.
+          </p>
+        </div>
+
+        <!-- Layanan 4 -->
+        <div class="animate-on-scroll delay-400 flex flex-col space-y-4">
+          <div class="text-lime">
+            <!-- Clock SVG Icon -->
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="font-headline font-bold text-xl text-lime uppercase tracking-wide">
+            Jam Latihan Bebas
+          </h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Jam operasional kami sangat panjang, buka dari pagi hingga malam hari agar Anda bisa bebas menyesuaikan waktu latihan di sela-sela kesibukan.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- KEANGGOTAAN (MEMBERSHIP PLANS) -->
+  <section id="keanggotaan" class="py-24 px-6 md:px-12 bg-matteblack border-b border-white/5">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Section Title -->
+      <div class="mb-16 md:mb-20 text-center max-w-2xl mx-auto animate-on-scroll">
+        <span class="text-crimson text-xs font-bold uppercase tracking-wider block mb-2">
+          Pilihan Paket
+        </span>
+        <h2 class="font-headline font-bold text-3xl md:text-4xl text-[#CCFF00] tracking-tight uppercase">
+          CHOOSE YOUR MEMBERSHIP
+        </h2>
+        <div class="h-1 w-12 bg-[#CCFF00] mx-auto mt-4"></div>
+      </div>
+
+      <!-- Pricing Grid - Elegant Dark Theme (No Cheap Glassmorphism) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+        
+        <!-- Card 1: Harian / Basic -->
+        <div class="chamfer-card-white animate-on-scroll delay-100">
+          <div class="chamfer-inner p-8 flex flex-col justify-between h-full">
+            <div>
+              <h3 class="font-headline text-lg uppercase tracking-wider text-white mb-2">Harian</h3>
+              <div class="flex items-baseline mb-6">
+                <span class="text-3xl font-bold text-white">Rp</span>
+                <span class="text-5xl font-headline font-bold text-white tracking-tight">50k</span>
+                <span class="text-gray-400 ml-2 text-sm">/ hari</span>
+              </div>
+              <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                Sangat cocok untuk Anda yang ingin mencoba kelengkapan alat kami secara santai tanpa harus berlangganan bulanan.
+              </p>
+              <ul class="space-y-3.5 mb-8">
+                <li class="flex items-start text-sm text-gray-300">
+                  <svg class="w-4 h-4 text-white mt-1 mr-2.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Bebas pakai semua alat beban (free weights)</span>
+                </li>
+                <li class="flex items-start text-sm text-gray-300">
+                  <svg class="w-4 h-4 text-white mt-1 mr-2.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Bisa menggunakan ruang ganti dan shower mandi</span>
+                </li>
+                <li class="flex items-start text-sm text-gray-300">
+                  <svg class="w-4 h-4 text-white mt-1 mr-2.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Berlaku untuk satu kali kedatangan per hari</span>
+                </li>
+              </ul>
+            </div>
+            <a href="https://wa.me/628123456789?text=Halo%20House%20Lift%20Gym%2C%20saya%20tertarik%20dengan%20keanggotaan%20Harian" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="block w-full text-center chamfer-btn-white text-xs font-bold uppercase tracking-wider py-3.5 transition-all duration-200">
+              Pilih Paket Harian
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 2: Bulanan / Pro (Highlighted) -->
+        <div class="chamfer-card-red relative animate-on-scroll delay-200">
+          <div class="chamfer-inner p-8 flex flex-col justify-between h-full">
+            <!-- Highly Visible Badge -->
+            <div class="absolute -top-3.5 left-1/2 transform -translate-x-1/2 bg-crimson text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-sm z-10">
+              Paling Populer
+            </div>
+
+            <div>
+              <h3 class="font-headline text-lg uppercase tracking-wider text-crimson mb-2">Bulanan</h3>
+              <div class="flex items-baseline mb-6">
+                <span class="text-3xl font-bold text-white">Rp</span>
+                <span class="text-5xl font-headline font-bold text-white tracking-tight">450k</span>
+                <span class="text-gray-400 ml-2 text-sm">/ bulan</span>
+              </div>
+              <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                Pilihan paling populer. Sangat tepat untuk Anda yang ingin rutin berolahraga agar tubuh jadi lebih bugar dan sehat.
+              </p>
+              <ul class="space-y-3.5 mb-8">
+                <li class="flex items-start text-sm text-gray-300">
+                  <svg class="w-4 h-4 text-crimson mt-1 mr-2.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Bebas latihan setiap hari (Senin sampai Minggu)</span>
+                </li>
+                <li class="flex items-start text-sm text-gray-300">
+                  <svg class="w-4 h-4 text-crimson mt-1 mr-2.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Gratis konsultasi & panduan latihan pertama kali</span>
+                </li>
+                <li class="flex items-start text-sm text-gray-300">
+                  <svg class="w-4 h-4 text-crimson mt-1 mr-2.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Bebas pakai loker penyimpanan barang bawaan</span>
+                </li>
+                <li class="flex items-start text-sm text-gray-300">
+                  <svg class="w-4 h-4 text-crimson mt-1 mr-2.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Tanpa ada biaya pendaftaran tambahan</span>
+                </li>
+              </ul>
+            </div>
+            <a href="https://wa.me/628123456789?text=Halo%20House%20Lift%20Gym%2C%20saya%20tertarik%20dengan%20keanggotaan%20Bulanan" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="block w-full text-center chamfer-btn-red text-xs font-bold uppercase tracking-wider py-3.5 transition-all duration-200">
+              Daftar Paket Bulanan
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 3: Tahunan / Elite -->
+        <div class="chamfer-card-lime animate-on-scroll delay-300">
+          <div class="chamfer-inner p-8 flex flex-col justify-between h-full">
+            <div>
+              <h3 class="font-headline text-lg uppercase tracking-wider text-lime mb-2">Tahunan</h3>
+              <div class="flex items-baseline mb-6">
+                <span class="text-3xl font-bold text-white">Rp</span>
+                <span class="text-5xl font-headline font-bold text-white tracking-tight">4.5M</span>
+                <span class="text-gray-400 ml-2 text-sm">/ tahun</span>
+              </div>
+              <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                Pilihan paling hemat bagi Anda yang berkomitmen penuh menjaga kesehatan tubuh dalam jangka panjang.
+              </p>
+              <ul class="space-y-3.5 mb-8">
+                <li class="flex items-start text-sm text-gray-300">
+                  <svg class="w-4 h-4 text-lime mt-1 mr-2.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Jauh lebih murah dan hemat dibanding paket bulanan</span>
+                </li>
+                <li class="flex items-start text-sm text-gray-300">
+                  <svg class="w-4 h-4 text-lime mt-1 mr-2.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Gratis 3 kali latihan dipandu instruktur (Personal Trainer)</span>
+                </li>
+                <li class="flex items-start text-sm text-gray-300">
+                  <svg class="w-4 h-4 text-lime mt-1 mr-2.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Bisa cuti member (jeda latihan) hingga 30 hari</span>
+                </li>
+                <li class="flex items-start text-sm text-gray-300">
+                  <svg class="w-4 h-4 text-lime mt-1 mr-2.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Prioritas utama untuk menikmati fasilitas baru</span>
+                </li>
+              </ul>
+            </div>
+            <a href="https://wa.me/628123456789?text=Halo%20House%20Lift%20Gym%2C%20saya%20tertarik%20dengan%20keanggotaan%20Tahunan" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="block w-full text-center chamfer-btn-lime text-xs font-bold uppercase tracking-wider py-3.5 transition-all duration-200">
+              Pilih Paket Tahunan
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SHOWCASE GALERI FASILITAS INTERAKTIF -->
+  <section id="fasilitas" class="py-24 px-6 md:px-12 bg-matteblack border-b border-white/5">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Section Header -->
+      <div class="mb-16 md:mb-20 text-center max-w-xl mx-auto animate-on-scroll">
+        <span class="text-crimson text-xs font-bold uppercase tracking-wider block mb-2">
+          Galeri Fasilitas
+        </span>
+        <h2 class="font-headline font-bold text-3xl md:text-4xl text-[#CCFF00] tracking-tight uppercase">
+          Eksplorasi Ruang Latihan Kami
+        </h2>
+        <div class="h-1 w-12 bg-[#CCFF00] mx-auto mt-4"></div>
+      </div>
+
+      <!-- Facility Tabs Navigation -->
+      <div class="flex justify-center flex-wrap gap-2 mb-12 animate-on-scroll">
+        <button onclick="switchTab('tab-weights')" id="btn-tab-weights" class="tab-btn px-6 py-3 text-sm font-semibold uppercase tracking-wider border border-crimson bg-crimson text-white transition-all duration-300">
+          Area Beban
+        </button>
+        <button onclick="switchTab('tab-cardio')" id="btn-tab-cardio" class="tab-btn px-6 py-3 text-sm font-semibold uppercase tracking-wider border border-white/10 text-gray-400 hover:text-white hover:border-white transition-all duration-300">
+          Cardio Zone
+        </button>
+        <button onclick="switchTab('tab-shower')" id="btn-tab-shower" class="tab-btn px-6 py-3 text-sm font-semibold uppercase tracking-wider border border-white/10 text-gray-400 hover:text-white hover:border-white transition-all duration-300">
+          Loker & Shower
+        </button>
+      </div>
+
+      <!-- Facility Tab Contents -->
+      <div class="relative min-h-[450px] lg:min-h-[350px] animate-on-scroll">
+        
+        <!-- Tab Content 1: Area Beban -->
+        <div id="tab-weights" class="tab-content transition-all duration-500 opacity-100 flex flex-col lg:flex-row items-center gap-10">
+          <div class="w-full lg:w-1/2">
+            <div class="relative bg-charcoal p-2 border border-white/10 rounded-sm overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1000&q=80" 
+                   alt="Area Beban Bebas House Lift Gym" 
+                   class="w-full h-[300px] sm:h-[400px] object-cover object-center filter grayscale contrast-[1.1] hover:grayscale-0 transition-all duration-700" />
+              <div class="absolute inset-0 bg-matteblack/30 hover:bg-transparent transition-colors duration-500"></div>
+            </div>
+          </div>
+          <div class="w-full lg:w-1/2 space-y-6">
+            <h3 class="font-headline font-bold text-2xl sm:text-3xl text-white">Area Dumbbell & Barbell Profesional</h3>
+            <p class="text-gray-300 leading-relaxed text-sm sm:text-base">
+              Area latihan beban yang luas dilengkapi dumbbell (beban tangan) lengkap dari yang ringan hingga sangat berat, lantai khusus untuk deadlift yang aman, serta barbel standar olimpiade.
+            </p>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-gray-400">
+              <li class="flex items-center space-x-2">
+                <svg class="w-4 h-4 text-lime flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Dumbbell Besi Lengkap</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <svg class="w-4 h-4 text-lime flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>3 Platform Deadlift Aman</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <svg class="w-4 h-4 text-lime flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Banyak Power Rack Kokoh</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <svg class="w-4 h-4 text-lime flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Lantai Karet Tebal</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tab Content 2: Cardio -->
+        <div id="tab-cardio" class="tab-content transition-all duration-500 opacity-0 absolute top-0 left-0 w-full h-full flex flex-col lg:flex-row items-center gap-10 hidden">
+          <div class="w-full lg:w-1/2">
+            <div class="relative bg-charcoal p-2 border border-white/10 rounded-sm overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=1000&q=80" 
+                   alt="Area Cardio House Lift Gym" 
+                   class="w-full h-[300px] sm:h-[400px] object-cover object-center filter grayscale contrast-[1.1] hover:grayscale-0 transition-all duration-700" />
+              <div class="absolute inset-0 bg-matteblack/30 hover:bg-transparent transition-colors duration-500"></div>
+            </div>
+          </div>
+          <div class="w-full lg:w-1/2 space-y-6">
+            <h3 class="font-headline font-bold text-2xl sm:text-3xl text-white">Zona Latihan Cardio & Stamina</h3>
+            <p class="text-gray-300 leading-relaxed text-sm sm:text-base">
+              Tingkatkan ketahanan jantung dan stamina Anda dengan pilihan mesin lari (treadmill) yang modern, sepeda statis, dan mesin dayung. Ditempatkan di dekat ventilasi udara agar pernapasan Anda tetap segar selama latihan.
+            </p>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-gray-400">
+              <li class="flex items-center space-x-2">
+                <svg class="w-4 h-4 text-lime flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Mesin Treadmill Modern</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <svg class="w-4 h-4 text-lime flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Sepeda Statis & Dayung</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <svg class="w-4 h-4 text-lime flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Area Peregangan Luas</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <svg class="w-4 h-4 text-lime flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Aliran Udara Segar</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tab Content 3: Shower -->
+        <div id="tab-shower" class="tab-content transition-all duration-500 opacity-0 absolute top-0 left-0 w-full h-full flex flex-col lg:flex-row items-center gap-10 hidden">
+          <div class="w-full lg:w-1/2">
+            <div class="relative bg-charcoal p-2 border border-white/10 rounded-sm overflow-hidden">
+               <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80" 
+                    alt="Shower dan Loker House Lift Gym" 
+                    class="w-full h-[300px] sm:h-[400px] object-cover object-center filter grayscale contrast-[1.1] hover:grayscale-0 transition-all duration-700" />
+              <div class="absolute inset-0 bg-matteblack/30 hover:bg-transparent transition-colors duration-500"></div>
+            </div>
+          </div>
+          <div class="w-full lg:w-1/2 space-y-6">
+            <h3 class="font-headline font-bold text-2xl sm:text-3xl text-white">Kamar Mandi Shower & Loker Pribadi</h3>
+            <p class="text-gray-300 leading-relaxed text-sm sm:text-base">
+              Bersihkan dan segarkan tubuh Anda setelah selesai berolahraga di kamar mandi shower kami yang bersih dan menyediakan air hangat. Barang bawaan Anda juga aman disimpan di dalam loker kunci pribadi.
+            </p>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-gray-400">
+              <li class="flex items-center space-x-2">
+                <svg class="w-4 h-4 text-lime flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Shower Air Panas & Dingin</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <svg class="w-4 h-4 text-lime flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Loker Kunci Keamanan Tinggi</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <svg class="w-4 h-4 text-lime flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Cermin & Pengering Rambut</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <svg class="w-4 h-4 text-lime flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Sanitasi Berkala Tiap Jam</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ULASAN ANGGOTA (TESTIMONIALS) -->
+  <section id="ulasan" class="py-24 px-6 md:px-12 bg-charcoal border-b border-white/5">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Section Title -->
+      <div class="mb-16 md:mb-20 text-center max-w-xl mx-auto animate-on-scroll">
+        <span class="text-crimson text-xs font-bold uppercase tracking-wider block mb-2">
+          Ulasan Anggota
+        </span>
+        <h2 class="font-headline font-bold text-3xl md:text-4xl text-crimson tracking-tight uppercase">
+          APA KATA MEREKA TENTANG KAMI
+        </h2>
+        <div class="h-1 w-12 bg-crimson mx-auto mt-4"></div>
+      </div>
+
+      <!-- Testimonial Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+        
+        <!-- Review 1 -->
+        <div class="bg-matteblack border border-white/5 p-8 flex flex-col justify-between rounded-sm animate-on-scroll delay-100">
+          <div>
+            <!-- Star Ratings -->
+            <div class="flex items-center space-x-1 mb-4 text-lime">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <p class="text-gray-300 text-sm leading-relaxed mb-6 italic">
+              "Gym terbaik di Garut bagi yang serius latihan beban. Alat-alatnya standar atlet, power rack melimpah, dan tidak ada gangguan drama sales agresif. Sangat merekomendasikan paket bulanan untuk latihan konsisten harian."
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-white/5">
+            <div>
+              <p class="font-headline font-bold text-sm text-white">Rian Hermawan</p>
+              <p class="text-gray-500 text-[11px] uppercase tracking-wider">Member Aktif</p>
+            </div>
+            <span class="text-gray-500 text-xs">2 minggu lalu</span>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="bg-matteblack border border-white/5 p-8 flex flex-col justify-between rounded-sm animate-on-scroll delay-200">
+          <div>
+            <div class="flex items-center space-x-1 mb-4 text-lime">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <p class="text-gray-300 text-sm leading-relaxed mb-6 italic">
+              "Area latihannya bersih sekali dan udaranya segar karena sirkulasinya dipikirkan matang. Adanya air minum gratis sangat membantu untuk hidrasi. Tarif visit harian Rp20rb juga sangat murah untuk kualitas alat seperti ini."
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-white/5">
+            <div>
+              <p class="font-headline font-bold text-sm text-white">Dadan Hamdani</p>
+              <p class="text-gray-500 text-[11px] uppercase tracking-wider">Pengunjung Harian</p>
+            </div>
+            <span class="text-gray-500 text-xs">1 bulan lalu</span>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="bg-matteblack border border-white/5 p-8 flex flex-col justify-between rounded-sm animate-on-scroll delay-300">
+          <div>
+            <div class="flex items-center space-x-1 mb-4 text-lime">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <p class="text-gray-300 text-sm leading-relaxed mb-6 italic">
+              "Suka sekali dengan atmosfer latihan di sini, suasananya tenang dan semua orang fokus latihan serius tanpa distraksi musik berisik. Peralatan bebannya terawat sangat baik, shower air panasnya juga mantap."
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-white/5">
+            <div>
+              <p class="font-headline font-bold text-sm text-white">Siti Rahma</p>
+              <p class="text-gray-500 text-[11px] uppercase tracking-wider">Member Bulanan</p>
+            </div>
+            <span class="text-gray-500 text-xs">3 minggu lalu</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Verified Google Link -->
+      <div class="text-center animate-on-scroll">
+        <a href="https://www.google.com/maps/place/HOUSE+LIFT+(GYM)/@-7.189351,107.8856218,17z/data=!4m8!3m7!1s0x2e68b14f8c8074c3:0xf13ca1eba3001e82!8m2!3d-7.189351!4d107.8856218!9m1!1b1!16s%2Fg%2F11rcdjj7yv!18m1!1e1?entry=ttu&g_ep=EgoyMDI2MDcyNy4wIKXMDSoASAFQAw%3D%3D" 
+           target="_blank" 
+           rel="noopener noreferrer"
+           class="inline-flex items-center space-x-2 text-xs font-semibold uppercase tracking-wider text-gray-400 hover:text-white border-b border-white/10 hover:border-white pb-1 transition-all duration-200">
+          <svg class="w-4.5 h-4.5 text-lime" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.24 10.285V13.4h6.887c-.275 1.565-1.88 4.604-6.887 4.604-4.33 0-7.859-3.579-7.859-8s3.53-8 7.859-8c2.46 0 4.105 1.025 5.047 1.926l2.427-2.334C17.955 2.192 15.34 1 12.24 1 5.922 1 1 5.922 1 12.24s4.922 11.24 11.24 11.24c6.598 0 11-4.636 11-11.24 0-.756-.08-1.333-.178-1.955H12.24z"/>
+          </svg>
+          <span>Lihat Semua Ulasan di Google Maps</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LOKASI & JAM OPERASIONAL -->
+  <section id="lokasi" class="py-24 px-6 md:px-12 bg-charcoal border-b border-white/5">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        
+        <!-- Text & Info (Khusus Boomer & Kemudahan Akses) -->
+        <div class="animate-on-scroll">
+          <span class="text-crimson text-xs font-bold uppercase tracking-wider block mb-2">
+            Akses & Waktu
+          </span>
+          <h2 class="font-headline font-bold text-3xl md:text-4xl text-crimson tracking-tight mb-6 uppercase">
+            LOKASI & JAM OPERASIONAL
+          </h2>
+            <p class="text-gray-300 text-base leading-relaxed mb-8">
+              Lokasi kami sangat strategis dan mudah ditemukan dengan area parkir motor & mobil yang aman dan luas. Anda bisa langsung datang untuk mendaftar atau bertanya lewat WhatsApp terlebih dahulu.
+            </p>
+
+          <!-- Jam Operasional (Tebal & Jelas) -->
+          <div class="mb-10 bg-matteblack p-6 border-l-4 border-crimson rounded-sm">
+            <h3 class="text-gray-400 text-xs font-bold uppercase tracking-wider mb-3">Jam Operasional</h3>
+            <div class="space-y-2">
+              <div class="flex justify-between items-center text-sm sm:text-base">
+                <span class="text-gray-300">Senin - Sabtu</span>
+                <span class="font-bold text-white">06:00 - 22:00</span>
+              </div>
+              <div class="flex justify-between items-center text-sm sm:text-base">
+                <span class="text-gray-300">Minggu</span>
+                <span class="font-bold text-white">08:00 - 20:00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <a href="https://maps.google.com/?q=House+Lift+Gym" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="flex items-center justify-center space-x-2 chamfer-btn-white text-sm font-bold uppercase tracking-wider py-4 px-6 transition-all duration-200">
+              <!-- Location Icon SVG -->
+              <svg class="w-5 h-5 text-matteblack" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25s-7.5-4.108-7.5-11.25C4.5 6.63 7.63 3.5 11.5 3.5s7 3.13 7 7c0 .175-.006.349-.018.52z" />
+              </svg>
+              <span>Buka di Google Maps</span>
+            </a>
+            
+            <a href="https://wa.me/628123456789?text=Halo%20House%20Lift%20Gym%2C%20saya%20ingin%20bertanya%20mengenai%20pendaftaran%20anggota" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="flex items-center justify-center space-x-2 chamfer-btn-lime text-sm font-bold uppercase tracking-wider py-4 px-6 transition-all duration-200">
+              <!-- WhatsApp Icon SVG -->
+              <svg class="w-5 h-5 text-matteblack" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.968C16.512 2.013 14.04 1.01 11.758 1.01a9.78 9.78 0 0 0-9.824 9.805c-.001 1.708.452 3.376 1.31 4.838L2.215 21.87l6.432-1.716zM17.82 14.54c-.313-.157-1.857-.915-2.147-1.02-.29-.105-.502-.158-.713.158-.21.316-.816 1.02-.999 1.23-.183.21-.366.236-.68.079-.313-.158-1.322-.487-2.52-1.554-.93-.83-1.558-1.854-1.74-2.17-.183-.315-.02-.485.137-.642.14-.143.313-.367.47-.552.156-.183.209-.315.313-.526.105-.21.052-.394-.026-.552-.079-.158-.713-1.718-.977-2.35-.257-.618-.519-.533-.713-.543-.184-.01-.395-.012-.607-.012-.211 0-.555.08-.846.395-.29.316-1.11 1.085-1.11 2.65 0 1.564 1.137 3.076 1.294 3.287.158.21 2.238 3.414 5.421 4.79.757.327 1.348.523 1.808.67.76.241 1.453.207 2.001.125.61-.092 1.857-.759 2.12-1.468.263-.71.263-1.316.184-1.442-.079-.126-.29-.21-.604-.367z" />
+              </svg>
+              <span>Hubungi via WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Visual Map Placeholder / Image (Clean, No Slop) -->
+        <div class="animate-on-scroll lg:pl-10">
+          <div class="relative bg-matteblack p-2 border border-white/10 rounded-sm overflow-hidden group">
+            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80" 
+                 alt="Fasilitas House Lift Gym" 
+                 class="w-full h-80 object-cover object-center filter grayscale contrast-[1.1] group-hover:grayscale-0 transition-all duration-700" />
+            <div class="absolute inset-0 bg-matteblack/30 group-hover:bg-transparent transition-colors duration-500"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-matteblack py-12 px-6 md:px-12 border-t border-white/5">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      
+      <!-- Footer Logo & Info -->
+      <div class="text-center md:text-left">
+        <h4 class="font-headline font-bold text-lg text-white mb-2">
+          HOUSE <span class="text-crimson">LIFT</span> GYM
+        </h4>
+        <p class="text-gray-500 text-xs max-w-sm leading-relaxed">
+          Jalan Olahraga Nomor 24, Kompleks Kebugaran, Kota Raya.
+        </p>
+      </div>
+
+      <!-- Footer Social Icons (SVG Murni) -->
+      <div class="flex items-center space-x-6">
+        <!-- Instagram -->
+        <a href="https://instagram.com" 
+           target="_blank" 
+           rel="noopener noreferrer" 
+           aria-label="Instagram House Lift"
+           class="text-gray-500 hover:text-crimson transition-colors duration-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zM17.5 6.5h.01"/>
+          </svg>
+        </a>
+
+        <!-- YouTube -->
+        <a href="https://youtube.com" 
+           target="_blank" 
+           rel="noopener noreferrer" 
+           aria-label="YouTube House Lift"
+           class="text-gray-500 hover:text-crimson transition-colors duration-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/>
+            <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/>
+          </svg>
+        </a>
+
+        <!-- Facebook -->
+        <a href="https://facebook.com" 
+           target="_blank" 
+           rel="noopener noreferrer" 
+           aria-label="Facebook House Lift"
+           class="text-gray-500 hover:text-crimson transition-colors duration-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Copyright Section -->
+      <div class="text-center md:text-right">
+        <p class="text-gray-500 text-xs">
+          &copy; 2026 HOUSE LIFT GYM. Seluruh hak cipta dilindungi undang-undang.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Custom Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>

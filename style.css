@@ -1,0 +1,185 @@
+/* HOUSE LIFT GYM - Custom Styles & Animations */
+
+/* Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
+
+html {
+  scroll-behavior: smooth;
+  background-color: #0A0A0A;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  line-height: 1.6;
+  background-color: #0A0A0A;
+  color: #F3F4F6;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A2A2A;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E63946;
+}
+
+/* Scroll Animation States */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Delay modifiers for scroll animation cascade */
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
+
+/* Custom Underline Animation for Navigation Links */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: #E63946;
+  transform-origin: bottom right;
+  transition: transform 0.25s ease-out;
+}
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Subtle Overlay Gradient for Hero to avoid AI Slop Neon Gradients */
+.hero-overlay {
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0.6) 0%, rgba(10, 10, 10, 0.95) 100%);
+}
+
+/* Card Subtle Outline Hover Effect */
+.gym-card {
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+.gym-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Fix for section scrolling under fixed navbar */
+section[id] {
+  scroll-margin-top: 68px;
+}
+
+/* Ensure mobile menu overlay has a solid backdrop to prevent hero text bleed-through */
+#mobile-menu {
+  background-color: rgba(10, 10, 10, 0.99) !important;
+}
+
+/* Preloader styles */
+#preloader {
+  transition: transform 0.8s cubic-bezier(0.85, 0, 0.15, 1), opacity 0.8s cubic-bezier(0.85, 0, 0.15, 1);
+}
+#preloader.fade-out {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+/* Hero entrance animation */
+.hero-animate {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-animate.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Chamfered Card Styles (as seen in refrensi.jpeg) */
+.chamfer-card-white {
+  background: #ffffff; /* border color */
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  padding: 1.5px; /* border thickness */
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.chamfer-card-white:hover {
+  transform: translateY(-6px);
+}
+.chamfer-card-red {
+  background: #E63946; /* border color */
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  padding: 2px; /* border thickness */
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+  box-shadow: 0 10px 30px -10px rgba(230, 57, 70, 0.3);
+}
+.chamfer-card-red:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px -5px rgba(230, 57, 70, 0.5);
+}
+.chamfer-card-lime {
+  background: #CCFF00; /* border color */
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  padding: 1.5px; /* border thickness */
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.chamfer-card-lime:hover {
+  transform: translateY(-6px);
+}
+
+.chamfer-inner {
+  background: #121212;
+  height: 100%;
+  width: 100%;
+  clip-path: polygon(0 0, calc(100% - 21px) 0, 100% 21px, 100% 100%, 21px 100%, 0 calc(100% - 21px));
+}
+
+/* Chamfered Button Styles */
+.chamfer-btn-white {
+  background: #ffffff;
+  color: #0A0A0A;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  transition: opacity 0.2s ease;
+}
+.chamfer-btn-white:hover {
+  opacity: 0.9;
+}
+.chamfer-btn-red {
+  background: #E63946;
+  color: #ffffff;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  transition: opacity 0.2s ease;
+}
+.chamfer-btn-red:hover {
+  opacity: 0.9;
+}
+.chamfer-btn-lime {
+  background: #CCFF00;
+  color: #0A0A0A;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  transition: opacity 0.2s ease;
+}
+.chamfer-btn-lime:hover {
+  opacity: 0.9;
+}
+
+
+
+
