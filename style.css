@@ -1,185 +1,385 @@
-/* HOUSE LIFT GYM - Custom Styles & Animations */
+/* RUANG SEDUH — Coffee House, Garut */
 
-/* Fonts Import */
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap');
+
+:root {
+  --paper: #F5F1E8;
+  --cream: #FBF8F2;
+  --ink: #1D1A15;
+  --coffee: #7C4A2D;
+  --mocha: #6B6257;
+  --line: #E4DDD0;
+  --deep: #211C16;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
 
 html {
   scroll-behavior: smooth;
-  background-color: #0A0A0A;
+  scroll-padding-top: 88px;
+  background-color: var(--paper);
 }
 
 body {
-  font-family: 'Outfit', sans-serif;
-  line-height: 1.6;
-  background-color: #0A0A0A;
-  color: #F3F4F6;
+  background-color: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
   overflow-x: hidden;
+  text-rendering: optimizeLegibility;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+section[id] {
+  scroll-margin-top: 88px;
 }
-::-webkit-scrollbar-track {
-  background: #0A0A0A;
+
+::selection {
+  background: var(--coffee);
+  color: var(--cream);
 }
-::-webkit-scrollbar-thumb {
-  background: #2A2A2A;
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: #CFC6B6; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--mocha); }
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 13px;
   border-radius: 4px;
+  transform: translateY(-160%);
+  transition: transform 160ms var(--ease);
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #E63946;
-}
-
-/* Scroll Animation States */
-.animate-on-scroll {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.animate-on-scroll.is-visible {
-  opacity: 1;
+.skip-link:focus-visible {
   transform: translateY(0);
 }
 
-/* Delay modifiers for scroll animation cascade */
-.delay-100 { transition-delay: 100ms; }
-.delay-200 { transition-delay: 200ms; }
-.delay-300 { transition-delay: 300ms; }
-.delay-400 { transition-delay: 400ms; }
+/* Header */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 50;
+  background: rgba(245, 241, 232, 0.94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
 
-/* Custom Underline Animation for Navigation Links */
 .nav-link {
   position: relative;
+  font-size: 14px;
+  color: var(--mocha);
+  padding-bottom: 2px;
+  transition: color 160ms var(--ease);
 }
 .nav-link::after {
   content: '';
   position: absolute;
-  width: 100%;
-  transform: scaleX(0);
-  height: 2px;
-  bottom: -4px;
   left: 0;
-  background-color: #E63946;
-  transform-origin: bottom right;
-  transition: transform 0.25s ease-out;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms var(--ease);
+}
+.nav-link:hover {
+  color: var(--ink);
 }
 .nav-link:hover::after {
   transform: scaleX(1);
-  transform-origin: bottom left;
 }
 
-/* Subtle Overlay Gradient for Hero to avoid AI Slop Neon Gradients */
-.hero-overlay {
-  background: linear-gradient(180deg, rgba(10, 10, 10, 0.6) 0%, rgba(10, 10, 10, 0.95) 100%);
+/* Mobile menu */
+.mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.mobile-menu.is-open {
+  animation: menu-in 220ms var(--ease);
+}
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.mobile-link {
+  display: block;
+  padding: 14px 0;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 26px;
+  line-height: 1.2;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  transition: color 160ms var(--ease);
+}
+.mobile-link:hover {
+  color: var(--coffee);
 }
 
-/* Card Subtle Outline Hover Effect */
-.gym-card {
-  transition: border-color 0.3s ease, transform 0.3s ease;
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease),
+              border-color 160ms var(--ease),
+              color 160ms var(--ease);
 }
-.gym-card:hover {
-  transform: translateY(-4px);
+.btn-primary {
+  background: var(--ink);
+  color: var(--cream);
+}
+.btn-primary:hover {
+  background: var(--coffee);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid #D3C9B9;
+}
+.btn-secondary:hover {
+  border-color: var(--ink);
+}
+.site-header .btn {
+  height: 38px;
+  padding: 0 16px;
+}
+.site-header .mobile-menu .btn {
+  height: 44px;
 }
 
-/* Fix for section scrolling under fixed navbar */
-section[id] {
-  scroll-margin-top: 68px;
+/* Eyebrow and small type */
+.eyebrow {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--mocha);
 }
 
-/* Ensure mobile menu overlay has a solid backdrop to prevent hero text bleed-through */
-#mobile-menu {
-  background-color: rgba(10, 10, 10, 0.99) !important;
+.fig-caption {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--mocha);
 }
 
-/* Preloader styles */
-#preloader {
-  transition: transform 0.8s cubic-bezier(0.85, 0, 0.15, 1), opacity 0.8s cubic-bezier(0.85, 0, 0.15, 1);
+/* Hero origin card (signature detail) */
+.origin-card {
+  position: absolute;
+  left: 16px;
+  bottom: 32px;
+  min-width: 190px;
+  padding: 16px 20px;
+  background: rgba(251, 248, 242, 0.96);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--coffee);
+  border-radius: 2px;
+  box-shadow: 0 8px 24px rgba(29, 26, 21, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
-#preloader.fade-out {
-  transform: translateY(-100%);
+@media (min-width: 640px) {
+  .origin-card {
+    left: 24px;
+    bottom: 48px;
+    padding: 18px 22px;
+  }
+}
+
+/* Facts strip */
+.fact {
+  display: flex;
+  gap: 16px;
+  padding: 24px 0;
+}
+.fact + .fact {
+  border-top: 1px solid var(--line);
+}
+.fact-number {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--mocha);
+  font-variant-numeric: tabular-nums;
+}
+.fact-title {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.fact-copy {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--mocha);
+}
+@media (min-width: 768px) {
+  .fact {
+    padding: 28px 24px;
+  }
+  .fact + .fact {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+  .fact:first-child {
+    padding-left: 0;
+  }
+  .fact:last-child {
+    padding-right: 0;
+  }
+}
+
+/* Menu tabs */
+.menu-tab {
+  position: relative;
+  padding: 0 0 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mocha);
+  transition: color 160ms var(--ease);
+}
+.menu-tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms var(--ease);
+}
+.menu-tab:hover {
+  color: var(--ink);
+}
+.menu-tab.is-active {
+  color: var(--ink);
+}
+.menu-tab.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Menu list */
+.menu-list {
+  border-top: 1px solid var(--line);
+}
+.menu-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.menu-name {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.menu-desc {
+  margin-top: 2px;
+  max-width: 34rem;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--mocha);
+}
+.menu-price {
+  flex-shrink: 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* Menu panel enter */
+.menu-panel-enter {
+  animation: panel-in 220ms var(--ease);
+}
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Quiet links */
+.link-quiet {
+  color: var(--mocha);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1px;
+  transition: color 160ms var(--ease), border-color 160ms var(--ease);
+}
+.link-quiet:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* Social */
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--mocha);
+  transition: color 160ms var(--ease), border-color 160ms var(--ease);
+}
+.social-link:hover {
+  color: var(--coffee);
+  border-color: var(--coffee);
+}
+
+/* Focus */
+:focus-visible {
+  outline: 2px solid var(--coffee);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Scroll reveal */
+.reveal {
   opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 500ms var(--ease), transform 500ms var(--ease);
 }
-
-/* Hero entrance animation */
-.hero-animate {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.hero-animate.is-visible {
+.reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* Chamfered Card Styles (as seen in refrensi.jpeg) */
-.chamfer-card-white {
-  background: #ffffff; /* border color */
-  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
-  padding: 1.5px; /* border thickness */
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
-.chamfer-card-white:hover {
-  transform: translateY(-6px);
-}
-.chamfer-card-red {
-  background: #E63946; /* border color */
-  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
-  padding: 2px; /* border thickness */
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
-  box-shadow: 0 10px 30px -10px rgba(230, 57, 70, 0.3);
-}
-.chamfer-card-red:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 15px 35px -5px rgba(230, 57, 70, 0.5);
-}
-.chamfer-card-lime {
-  background: #CCFF00; /* border color */
-  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
-  padding: 1.5px; /* border thickness */
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.chamfer-card-lime:hover {
-  transform: translateY(-6px);
-}
-
-.chamfer-inner {
-  background: #121212;
-  height: 100%;
-  width: 100%;
-  clip-path: polygon(0 0, calc(100% - 21px) 0, 100% 21px, 100% 100%, 21px 100%, 0 calc(100% - 21px));
-}
-
-/* Chamfered Button Styles */
-.chamfer-btn-white {
-  background: #ffffff;
-  color: #0A0A0A;
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
-  transition: opacity 0.2s ease;
-}
-.chamfer-btn-white:hover {
-  opacity: 0.9;
-}
-.chamfer-btn-red {
-  background: #E63946;
-  color: #ffffff;
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
-  transition: opacity 0.2s ease;
-}
-.chamfer-btn-red:hover {
-  opacity: 0.9;
-}
-.chamfer-btn-lime {
-  background: #CCFF00;
-  color: #0A0A0A;
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
-  transition: opacity 0.2s ease;
-}
-.chamfer-btn-lime:hover {
-  opacity: 0.9;
-}
-
-
-
-
